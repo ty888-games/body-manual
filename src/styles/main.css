@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FAF6EE;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  touch-action: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#overlay-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+  padding: 0 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlay-bar {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overlay-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.cozy-btn {
+  flex: 1;
+  border: 2.5px solid #3D2E2A;
+  border-radius: 16px;
+  padding: 12px 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #EE6C6C;
+  box-shadow: 0 3px 0 rgba(61, 46, 42, 0.22);
+  cursor: pointer;
+}
+
+.cozy-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(61, 46, 42, 0.22);
+}
+
+.cozy-btn.mint {
+  background: #6BB8A8;
+}
+
+.cozy-btn.gold {
+  background: #F2B857;
+  color: #3D2E2A;
+}
+
+.cozy-btn.sky {
+  background: #5FA8D3;
+}
+
+.ai-input-wrap {
+  display: flex;
+  gap: 8px;
+  background: #FFFDF8;
+  border: 2px solid #3D2E2A;
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.ai-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #3D2E2A;
+  padding: 4px 8px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ai-send {
+  border: none;
+  border-radius: 12px;
+  background: #5FA8D3;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.overlay-note {
+  text-align: center;
+  font-size: 12px;
+  color: #6E5B54;
+  background: rgba(255, 253, 248, 0.92);
+  padding: 4px 10px;
+  border-radius: 999px;
+}

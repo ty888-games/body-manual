@@ -1,0 +1,21 @@
+{
+  "name": "body-manual",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:web": "tsc --noEmit && VITE_PLATFORM=web vite build",
+    "build:xhs": "tsc --noEmit && VITE_PLATFORM=xhs vite build",
+    "pack:xhs": "npm run build:xhs && rm -f ./body-manual-xhs.zip && (cd dist-xhs && zip -r ../body-manual-xhs.zip . -x '*.DS_Store' '*.map')",
+    "build:douyin": "rm -rf ./douyin-app/chunks && tsc --noEmit && vite build --config vite.douyin.config.ts",
+    "check:douyin": "douyin-interact-bridge-cli check ./douyin-app --json",
+    "pack:douyin": "npm run build:douyin && douyin-interact-bridge-cli pack ./douyin-app --out ./body-manual-douyin.zip --json",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
